@@ -20,7 +20,7 @@ describe('parseFields defaults', () => {
       holdDuration: 1.2,
       stickLength: 300,
       stickColor: '#8B4513',
-      stickAngle: -65,
+      stickAngle: 0,
       stickSkin: 'wood',
       customSkinUrl: '',
       censorStyle: 'none',
@@ -36,7 +36,7 @@ describe('parseFields defaults', () => {
 
     expect(config.soundVolume).toBe(80);
     expect(config.pullDuration).toBe(3);
-    expect(config.stickAngle).toBe(-65);
+    expect(config.stickAngle).toBe(0);
   });
 });
 
@@ -88,9 +88,10 @@ describe('parseFields clamping', () => {
     expect(parse({ stickLength: 10 }).stickLength).toBe(100);
   });
 
-  it('leaves stickAngle unclamped so the stick can point anywhere', () => {
-    expect(parse({ stickAngle: -180 }).stickAngle).toBe(-180);
-    expect(parse({ stickAngle: 180 }).stickAngle).toBe(180);
+  it('clamps stickAngle so the stick never points below the screen edge', () => {
+    expect(parse({ stickAngle: -180 }).stickAngle).toBe(-90);
+    expect(parse({ stickAngle: 180 }).stickAngle).toBe(90);
+    expect(parse({ stickAngle: 30 }).stickAngle).toBe(30);
   });
 });
 

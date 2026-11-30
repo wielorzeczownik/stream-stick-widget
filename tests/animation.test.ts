@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { easeIn3, easeInOut3, easeOut3, linear } from '@/animation';
+import { damped, easeIn3, easeInOut3, easeOut3, linear } from '@/animation';
 
 const SAMPLE_COUNT = 64;
 const samples = Array.from(
@@ -72,5 +72,19 @@ describe('easing shape', () => {
     for (const progress of samples) {
       expect(linear(progress)).toBe(progress);
     }
+  });
+});
+
+describe('damped', () => {
+  it('starts and lands at rest so the spring hands off without a jump', () => {
+    expect(damped(0, 2, 3)).toBeCloseTo(0, 10);
+    expect(damped(1, 2, 3)).toBeCloseTo(0, 10);
+  });
+
+  it('kicks positive first and the rings shrink over time', () => {
+    const peaks = [0.125, 0.625].map((progress) => damped(progress, 2, 3));
+    expect(peaks[0]).toBeGreaterThan(0);
+    expect(peaks[1]).toBeGreaterThan(0);
+    expect(peaks[1]).toBeLessThan(peaks[0]);
   });
 });
