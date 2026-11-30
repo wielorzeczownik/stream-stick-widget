@@ -9,7 +9,7 @@ export default defineConfig({
     name: 'stick-out',
     author: 'wielorzeczownik',
     description:
-      'A stream overlay widget that animates a 3D voxel stick on screen via chat command or Channel Points. Supports custom pixel-art skins. Works with Twitch, YouTube, and Kick via StreamElements.',
+      'A StreamElements widget for Twitch, YouTube and Kick that pulls a 3D voxel stick up on screen, in wood, Minecraft or your own pixel art.',
     tags: [
       'stick',
       'voxel',
