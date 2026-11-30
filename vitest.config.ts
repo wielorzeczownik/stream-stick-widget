@@ -7,6 +7,7 @@ export default defineConfig({
     alias: {
       '@': path.resolve(__dirname, 'widget/src/scripts'),
       '@tests': path.resolve(__dirname, 'tests'),
+      '@assets': path.resolve(__dirname, 'widget/src/assets'),
     },
   },
   test: {
