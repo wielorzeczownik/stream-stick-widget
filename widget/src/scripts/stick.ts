@@ -2,12 +2,12 @@ import Tixyel from '@tixyel/streamelements';
 import * as THREE from 'three';
 
 import {
+  damped,
   easeIn3,
   easeInOut3,
   easeOut3,
   linear,
   tween,
-  tweenFrames,
   wait,
 } from '@/animation';
 import { buildSkin, disposeSkinObjects } from '@/skins';
@@ -19,15 +19,21 @@ const logger = new Tixyel.modules.useLogger();
 type QueueItem = Record<string, never>;
 
 const PIXEL_BLOCK = 16;
+const PIXEL_MIN_COVERAGE = '0.3'; // emptier blocks are dropped
 
 const FADE_IN = 0.3;
 const PULL_RATIO = 0.88;
-const POP_DURATION = 0.45;
-const WOBBLE_DURATION = 0.55;
+const PULL_STOP = -18; // just below surface
+const PULL_TREMBLE_DEG = 1.8; // grows towards the pop
+const PULL_TREMBLE_HZ = 9;
+const POP_DURATION = 0.7;
+const POP_OVERSHOOT = 46; // px above rest
 const FADE_OUT = 0.4;
 const CLEANUP_DELAY = 0.15;
 
 const degToRad = (deg: number) => (deg * Math.PI) / 180;
+// positive = right, three.js +Z is counter-clockwise
+const leanToRad = (deg: number) => -degToRad(deg);
 
 export class Stick {
   private readonly canvas: HTMLCanvasElement | null;
@@ -37,8 +43,10 @@ export class Stick {
   private readonly pivot: THREE.Group;
   private readonly stickGroup: THREE.Group;
   private baseAngleZ: number;
-  private spriteAngleZ: number = 0;
+  private spriteAngleZ = 0;
 
+  private readonly fullTarget: THREE.WebGLRenderTarget;
+  private readonly downsampleScene: THREE.Scene;
   private readonly pixelTarget: THREE.WebGLRenderTarget;
   private readonly pixelScene: THREE.Scene;
   private readonly pixelCamera: THREE.OrthographicCamera;
@@ -65,7 +73,11 @@ export class Stick {
     this.renderer.setSize(width, height);
     this.renderer.setClearColor(0x00_00_00, 0);
 
-    // render at 1/16 resolution, NearestFilter upscales blocky that's the pixel censor
+    // full res with mipmaps, shrinking to 1/16 averages each block, NearestFilter upscales blocky
+    this.fullTarget = new THREE.WebGLRenderTarget(width, height, {
+      generateMipmaps: true,
+      minFilter: THREE.LinearMipmapLinearFilter,
+    });
     const pixelW = Math.ceil(width / PIXEL_BLOCK);
     const pixelH = Math.ceil(height / PIXEL_BLOCK);
     this.pixelTarget = new THREE.WebGLRenderTarget(pixelW, pixelH);
@@ -82,13 +94,38 @@ export class Stick {
     this.pixelCamera.position.z = 1;
     const quad = new THREE.Mesh(
       new THREE.PlaneGeometry(width, height),
-      new THREE.MeshBasicMaterial({
-        map: this.pixelTarget.texture,
-        transparent: true,
+      // drop near-empty blocks, un-premultiply the rest
+      new THREE.ShaderMaterial({
+        uniforms: { map: { value: this.pixelTarget.texture } },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }`,
+        fragmentShader: `
+          uniform sampler2D map;
+          varying vec2 vUv;
+          void main() {
+            vec4 block = texture2D(map, vUv);
+            if (block.a < ${PIXEL_MIN_COVERAGE}) discard;
+            gl_FragColor = vec4(block.rgb / block.a, 1.0);
+            #include <colorspace_fragment>
+          }`,
       })
     );
     this.pixelScene = new THREE.Scene();
     this.pixelScene.add(quad);
+    this.downsampleScene = new THREE.Scene();
+    this.downsampleScene.add(
+      new THREE.Mesh(
+        new THREE.PlaneGeometry(width, height),
+        new THREE.MeshBasicMaterial({
+          map: this.fullTarget.texture,
+          blending: THREE.NoBlending, // keep alpha
+        })
+      )
+    );
 
     this.scene3d = new THREE.Scene();
 
@@ -118,15 +155,7 @@ export class Stick {
       stickLength,
       stickColor,
       config.customSkinUrl,
-      (skinHeight: number, angle = 0) => {
-        this.contentHeight = skinHeight;
-        this.spriteAngleZ = angle;
-        // stickGroup carries the sprite's baked-in tilt, pivot subtracts it back
-        // so the total visual lean always equals baseAngleZ
-        this.stickGroup.rotation.z = this.spriteAngleZ;
-        this.pivot.rotation.z = this.baseAngleZ - this.spriteAngleZ;
-        this.doRender();
-      }
+      (skinHeight, angle) => this.onSkinLoaded(skinHeight, angle)
     );
 
     // stickGroup slides along local Y
@@ -140,7 +169,7 @@ export class Stick {
     this.pivot.position.y = -height / 2;
     this.scene3d.add(this.pivot);
 
-    this.baseAngleZ = degToRad(config.stickAngle);
+    this.baseAngleZ = leanToRad(config.stickAngle);
     this.pivot.rotation.order = 'ZXY'; // keeps depth tilt (X) independent of lean (Z)
     this.pivot.rotation.z = this.baseAngleZ;
     this.pivot.rotation.x = skin.depthTilt;
@@ -150,11 +179,21 @@ export class Stick {
     });
   }
 
+  // stickGroup straightens the sprite, pivot carries the lean
+  private onSkinLoaded(skinHeight: number, angle = 0): void {
+    this.contentHeight = skinHeight;
+    this.spriteAngleZ = angle;
+    this.stickGroup.rotation.z = angle;
+    this.doRender();
+  }
+
   private doRender(): void {
     if (this.config.censorStyle === 'pixel') {
-      this.renderer.setRenderTarget(this.pixelTarget);
+      this.renderer.setRenderTarget(this.fullTarget);
       this.renderer.clear();
       this.renderer.render(this.scene3d, this.camera);
+      this.renderer.setRenderTarget(this.pixelTarget);
+      this.renderer.render(this.downsampleScene, this.pixelCamera);
       // eslint-disable-next-line unicorn/no-null
       this.renderer.setRenderTarget(null);
       this.renderer.render(this.pixelScene, this.pixelCamera);
@@ -207,28 +246,36 @@ export class Stick {
     this.stickGroup.position.y = -skinHeight;
     this.stickGroup.scale.set(1, 1, 1);
     this.stickGroup.rotation.z = this.spriteAngleZ;
-    this.pivot.rotation.z = this.baseAngleZ - this.spriteAngleZ;
+    this.pivot.rotation.z = this.baseAngleZ;
     this.startRender();
+
+    const base = this.baseAngleZ;
+    const setLean = (deg: number) => {
+      this.pivot.rotation.z = base + degToRad(deg);
+    };
 
     await tween(0, 1, FADE_IN, easeOut3, (value) => this.setOpacity(value));
 
     // Pull
-    await tween(-skinHeight, -18, pullDuration * PULL_RATIO, easeInOut3, setY);
+    const pullTime = pullDuration * PULL_RATIO;
+    await tween(0, 1, pullTime, linear, (progress) => {
+      setY(-skinHeight + (PULL_STOP + skinHeight) * easeInOut3(progress));
+      setLean(
+        PULL_TREMBLE_DEG *
+          progress ** 2 *
+          Math.sin(2 * Math.PI * PULL_TREMBLE_HZ * pullTime * progress)
+      );
+    });
 
-    // Fast snap out with sound
+    // Pop
     void this.playSound();
-    // -18 = just below surface, 22 = overshoot, -8 = undershoot, 0 = settled
-    await tweenFrames([-18, 22, -8, 0], POP_DURATION * 0.6, easeOut3, setY);
-
-    // Wobble
-    await tweenFrames(
-      [-4, 4, -2.5, 2.5, -1, 1, 0].map(
-        (deg) => this.baseAngleZ - this.spriteAngleZ + degToRad(deg)
-      ),
-      WOBBLE_DURATION,
-      linear,
-      (value) => (this.pivot.rotation.z = value)
-    );
+    await tween(0, 1, POP_DURATION, linear, (progress) => {
+      setY(
+        PULL_STOP * (1 - easeOut3(progress)) +
+          POP_OVERSHOOT * damped(progress, 2, 3)
+      );
+      setLean(0);
+    });
 
     await wait(this.config.holdDuration);
 
@@ -238,11 +285,12 @@ export class Stick {
     this.stickGroup.position.y = -skinHeight;
     this.stickGroup.scale.set(1, 1, 1);
     this.stickGroup.rotation.z = this.spriteAngleZ;
-    this.pivot.rotation.z = this.baseAngleZ - this.spriteAngleZ;
+    this.pivot.rotation.z = this.baseAngleZ;
     this.stopRender();
   }
 
   setSkin(skin: Skin): void {
+    this.config.stickSkin = skin;
     disposeSkinObjects([...this.stickGroup.children]);
     this.stickGroup.clear();
     this.spriteAngleZ = 0;
@@ -255,13 +303,7 @@ export class Stick {
       this.config.stickLength,
       this.config.stickColor,
       this.config.customSkinUrl,
-      (skinHeight: number, angle = 0) => {
-        this.contentHeight = skinHeight;
-        this.spriteAngleZ = angle;
-        this.stickGroup.rotation.z = this.spriteAngleZ;
-        this.pivot.rotation.z = this.baseAngleZ - this.spriteAngleZ;
-        this.doRender();
-      }
+      (skinHeight, angle) => this.onSkinLoaded(skinHeight, angle)
     );
     for (const object of newSkin.objects) this.stickGroup.add(object);
     this.pivot.rotation.x = newSkin.depthTilt;
@@ -270,8 +312,8 @@ export class Stick {
   }
 
   setAngle(degrees: number): void {
-    this.baseAngleZ = degToRad(degrees);
-    this.pivot.rotation.z = this.baseAngleZ - this.spriteAngleZ;
+    this.baseAngleZ = leanToRad(degrees);
+    this.pivot.rotation.z = this.baseAngleZ;
     this.doRender();
   }
 
@@ -285,7 +327,7 @@ export class Stick {
 
   setCensorStyle(style: CensorStyle): void {
     this.config.censorStyle = style;
-    this.setSkin(this.config.stickSkin);
+    this.doRender();
   }
 
   trigger(): void {

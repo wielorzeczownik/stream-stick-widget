@@ -1,7 +1,7 @@
 {
   "type": "single",
   "name": "stick-out",
-  "description": "A stream overlay widget that animates a 3D voxel stick on screen via chat command or Channel Points. Supports custom pixel-art skins. Works with Twitch, YouTube, and Kick via StreamElements.",
+  "description": "A StreamElements widget for Twitch, YouTube and Kick that pulls a 3D voxel stick up on screen, in wood, Minecraft or your own pixel art.",
   "version": "0.2.42",
   "config": "../tixyel.config.ts",
   "metadata": {

@@ -7,7 +7,7 @@ const DEFAULT_REWARD = 'Stick out';
 const DEFAULT_PULL_DURATION = 3;
 const DEFAULT_STICK_LENGTH = 300;
 const DEFAULT_STICK_COLOR = '#8B4513';
-const DEFAULT_STICK_ANGLE = -65;
+const DEFAULT_STICK_ANGLE = 0;
 const DEFAULT_STICK_SKIN = 'wood';
 const DEFAULT_SOUND_VOLUME = 80;
 const DEFAULT_HOLD_DURATION = 1.2;
@@ -38,7 +38,10 @@ export function parseFields(
     holdDuration: Math.max(0, getNumber('holdDuration', DEFAULT_HOLD_DURATION)),
     stickLength: Math.max(100, getNumber('stickLength', DEFAULT_STICK_LENGTH)),
     stickColor: getString('stickColor', DEFAULT_STICK_COLOR),
-    stickAngle: getNumber('stickAngle', DEFAULT_STICK_ANGLE),
+    stickAngle: Math.min(
+      90,
+      Math.max(-90, getNumber('stickAngle', DEFAULT_STICK_ANGLE))
+    ),
     stickSkin: getString('stickSkin', DEFAULT_STICK_SKIN) as Skin,
     customSkinUrl: getString('customSkinUrl'),
     censorStyle: getString('censorStyle', DEFAULT_CENSOR_STYLE) as CensorStyle,

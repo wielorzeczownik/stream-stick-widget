@@ -12,95 +12,70 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wielorzeczownik/stream-stick-widget/main/assets/logo.png" alt="Stream Stick Widget – animacja 3D w StreamElements dla Twitcha, YouTube i Kicka" width="400"/>
+  <img src="https://raw.githubusercontent.com/wielorzeczownik/stream-stick-widget/main/assets/demo.webp" alt="Demo Stream Stick Widget: patyk wysuwa się, a skórki i cenzura zmieniają się coraz szybciej, aż wyskakuje drewniany patyk" width="420"/>
 </p>
 
 <p align="center">🇬🇧 <a href="README.md">English</a> | 🇵🇱 Polski</p>
 
-Darmowy widget do StreamElements dla Twitcha, YouTube i Kicka – komenda na czacie lub Channel Points wyzwalają animację 3D wysuwającego się kija na ekranie. Obsługuje własne skórki w stylu pixel-art i opcjonalną pixelizację.
+Patyk na Twoim streamie. Widz wpisuje `!pull` albo odbiera nagrodę za punkty kanału, a z dołu ekranu, trzęsąc się, wysuwa się patyk z wokseli 3D, wyskakuje z dźwiękiem i po chwili znika. Do wyboru drewniany patyk, patyk albo kilof z Minecrafta albo Twój własny pixel art.
 
-## Jak to działa?
-
-Widzowie wpisują komendę na czacie lub realizują nagrodę Channel Points na Twitchu, żeby wysunąć kij. Trójwymiarowy kij wokseli wyskakuje z dołu ekranu, chwilę się trzyma, po czym znika. Skórka, kąt, rozmiar i timing animacji są w pełni konfigurowalne. Własne sprite'y PNG są konwertowane na woksele w czasie rzeczywistym.
-
-## Funkcje
-
-- **Wyzwalanie komendą czatu** lub **Channel Points** (tylko Twitch)
-- **Wieloplatformowość** – Twitch, YouTube i Kick
-- **Renderowanie 3D wokseli** – zbudowane na Three.js, konwersja sprite → woksel w czasie rzeczywistym
-- **Wiele skórek** – drewniany kij, patyk Minecraft, kilof Minecraft lub własny PNG
-- **Upload własnej skórki** – dowolny PNG z przezroczystością staje się sprite'em automatycznie
-- **Pixelizacja (cenzura)** – opcjonalny efekt mozaiki nad obszarem kija
-- **W pełni konfigurowalny** – kąt, długość, kolor, czas trzymania, dźwięk
+Działa ze StreamElements na Twitchu, YouTube i Kicku.
 
 ## Instalacja
 
-Pobierz najnowsze wydanie z [GitHub Releases](https://github.com/wielorzeczownik/stream-stick-widget/releases/latest):
+Pobierz zip pod swoje narzędzie z [Releases](https://github.com/wielorzeczownik/stream-stick-widget/releases/latest):
 
-| Plik                                                                                                                     | Dla                                                                      |
-| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| [stick-widgetio.zip](https://github.com/wielorzeczownik/stream-stick-widget/releases/latest/download/stick-widgetio.zip) | [widget.io](https://github.com/sigma-cw/widget-io) – import bezpośrednio |
-| [stick.zip](https://github.com/wielorzeczownik/stream-stick-widget/releases/latest/download/stick.zip)                   | StreamElements custom widget – import ręczny                             |
+| Plik                                                                                                                     | Do czego                                           |
+| ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
+| [stick-widgetio.zip](https://github.com/wielorzeczownik/stream-stick-widget/releases/latest/download/stick-widgetio.zip) | [widget.io](https://github.com/sigma-cw/widget-io) |
+| [stick.zip](https://github.com/wielorzeczownik/stream-stick-widget/releases/latest/download/stick.zip)                   | własny widget StreamElements, wklejany ręcznie     |
 
-### [widget.io](https://github.com/sigma-cw/widget-io)
+W widget.io kliknij **Import** i wybierz zip.
 
-1. Pobierz [stick-widgetio.zip](https://github.com/wielorzeczownik/stream-stick-widget/releases/latest/download/stick-widgetio.zip).
-2. W [widget.io](https://github.com/sigma-cw/widget-io) kliknij **Import** i wybierz plik zip.
-3. Skonfiguruj i zapisz.
+W StreamElements rozpakuj zip, wejdź w **My Overlays**, **New Overlay**, **Add Widget**, **Custom Widget** i kliknij **Open Editor**. Wklej pliki do zakładek (`HTML.html`, `CSS.css`, `SCRIPT.js`, `FIELDS.json`), kliknij **Done** i zapisz.
 
-### StreamElements custom widget
+Przycisk **Test animation** w edytorze pokaże animację bez pisania na czacie.
 
-1. Pobierz [stick.zip](https://github.com/wielorzeczownik/stream-stick-widget/releases/latest/download/stick.zip) i rozpakuj.
-2. Przejdź do **My Overlays** → **New Overlay** → **Add Widget** → **Custom Widget**.
-3. Kliknij **Open Editor** i wypełnij każdą zakładkę odpowiednim plikiem z archiwum:
-   - **HTML** → `HTML.html`
-   - **CSS** → `CSS.css`
-   - **JS** → `SCRIPT.js`
-   - **Fields** → `FIELDS.json`
-4. Kliknij **Done**, skonfiguruj pola widgetu i zapisz.
+## Wyzwalacze
+
+| Wyzwalacz                | Domyślnie        | Platforma             |
+| ------------------------ | ---------------- | --------------------- |
+| `!pull`                  | wł.              | Twitch, YouTube, Kick |
+| Nagroda za punkty kanału | wł., `Stick out` | Twitch                |
+
+Nazwa nagrody musi dokładnie zgadzać się z tą na Twitchu. Nazwę komendy zmienisz w polach. Kilka wyciągnięć naraz ustawia się w kolejce i leci po kolei.
+
+## Skórki
+
+Drewniany patyk bierze dowolny kolor z **Stick color**. Żeby mieć własną skórkę, wgraj PNG z przezroczystością w **Custom skin** i wybierz `Custom (below)`. Pixel art do 64 px zamienia się w woksele piksel w piksel, większe obrazki są zmniejszane do 16 px. Sprite'y narysowane po skosie, jak przedmioty z Minecrafta, same stają prosto.
 
 ## Konfiguracja
 
-### Twitch: Channel Points
+Wszystko ustawiasz w polach widgetu w edytorze StreamElements. Liczby spoza zakresu są przycinane, więc widget zawsze się uruchomi.
 
-1. Utwórz nagrodę Channel Points o nazwie dokładnie **Stick out** (lub zgodnie z ustawieniami widgetu).
-2. W ustawieniach widgetu włącz **Enable Channel Points reward**.
-3. Wyłącz **Enable chat command**, jeśli nie chcesz komendy czatu równolegle.
+<details>
+<summary>Wszystkie pola</summary>
 
-### Twitch: komenda czatu
+| Pole                                                      | Domyślnie            | Znaczenie                                                  |
+| --------------------------------------------------------- | -------------------- | ---------------------------------------------------------- |
+| **Chat command name**                                     | `pull`               | bez `!`                                                    |
+| **Enable chat command**                                   | wł.                  |                                                            |
+| **Enable Channel Points (Twitch only)**                   | wł.                  |                                                            |
+| **Channel Points reward name (exact)**                    | `Stick out`          | dokładna nazwa z Twitcha, z wielkością liter               |
+| **Sound (mp3/ogg)**                                       | losowy wbudowany pop |                                                            |
+| **Sound volume (%)**                                      | `80`                 | `0` do `100`                                               |
+| **Pull duration (seconds)**                               | `3`                  | co najmniej `1`                                            |
+| **Hold duration after pull (seconds)**                    | `1.2`                |                                                            |
+| **Stick length (px)**                                     | `300`                | co najmniej `100`                                          |
+| **Stick color (wood skin only)**                          | `#8B4513`            |                                                            |
+| **Stick angle (degrees, 0 = up, -90 = left, 90 = right)** | `0`                  | `-90` do `90`                                              |
+| **Stick skin**                                            | Wood                 | drewno, patyk z Minecrafta, kilof z Minecrafta albo własna |
+| **Custom skin (PNG with transparency)**                   | _(puste)_            | używane przy skórce Custom                                 |
+| **Censorship**                                            | None                 | `Pixelate` zakrywa patyk mozaiką                           |
 
-Włącz **Enable chat command** w ustawieniach widgetu. Widzowie używają `!pull` (lub własnej nazwy komendy) na czacie.
-
-### YouTube / Kick
-
-Komenda czatu jest domyślnie włączona. Nie wymaga dodatkowej konfiguracji.
-
-## Ustawienia
-
-Każde ustawienie poniżej to pole w edytorze widgetu. Wartości spoza zakresu są przycinane, a nie odrzucane – widget zawsze się uruchomi.
-
-| Pole                                    | Typ      | Domyślnie   | Zakres             | Znaczenie                                                                                       |
-| --------------------------------------- | -------- | ----------- | ------------------ | ----------------------------------------------------------------------------------------------- |
-| **Enable chat command**                 | checkbox | wł.         | wł. / wył.         | Rejestruje komendę czatu na każdej platformie.                                                  |
-| **Chat command name**                   | tekst    | `pull`      | dowolne            | Komenda wpisywana przez widzów, bez prefiksu `!`.                                               |
-| **Enable Channel Points (Twitch only)** | checkbox | wł.         | wł. / wył.         | Nasłuchuje odbioru Channel Points. Ignorowane na YouTube i Kicku.                               |
-| **Channel Points reward name (exact)**  | tekst    | `Stick out` | dowolne            | Musi zgadzać się z nazwą nagrody na Twitchu **dokładnie**, łącznie z wielkością liter.          |
-| **Sound (mp3/ogg)**                     | dźwięk   | _(puste)_   | URL lub plik       | Odtwarzany przy każdym wyciągnięciu. Puste = losowy wbudowany dźwięk.                           |
-| **Sound volume (%)**                    | liczba   | `80`        | `0`–`100`          | Przycinane do zakresu.                                                                          |
-| **Pull duration (seconds)**             | liczba   | `3`         | `1`+               | Czas wysuwania patyka. Wartości poniżej `1` są podnoszone do `1`.                               |
-| **Hold duration after pull (seconds)**  | liczba   | `1.2`       | `0`+               | Jak długo patyk zostaje na ekranie. Wartości ujemne stają się `0`.                              |
-| **Stick length (px)**                   | liczba   | `300`       | `100`+             | Długość na ekranie. Wartości poniżej `100` są podnoszone do `100`.                              |
-| **Stick color**                         | kolor    | `#8B4513`   | dowolny kolor      | Działa tylko dla skórki **wood**; skórki sprite'owe zachowują własne kolory pikseli.            |
-| **Stick angle (degrees)**               | liczba   | `-65`       | dowolne            | `0` = pionowo w górę, `-90` = w lewo, `90` = w prawo. Bez przycinania.                          |
-| **Stick skin**                          | lista    | `Wood`      | patrz obok         | `Wood`, `Minecraft — Stick`, `Minecraft — Pickaxe` lub `Custom (below)`.                        |
-| **Custom skin (PNG with transparency)** | obraz    | _(puste)_   | URL lub plik       | Używane tylko przy skórce `Custom`. Zamieniane na voxele w locie, maks. 16 px na dłuższym boku. |
-| **Censorship**                          | lista    | `None`      | `None`, `Pixelate` | Opcjonalna mozaika na obszarze patyka.                                                          |
-
-> Własna skórka jest pobierana z `crossOrigin="anonymous"`. Jeśli serwer nie wyśle nagłówków CORS, sprite po cichu się nie pojawi – dlatego lepiej wgrać obrazek przez edytor widgetu.
+</details>
 
 ## Budowanie ze źródeł
-
-Wymagania: [Node.js](https://nodejs.org) 24+.
 
 ```bash
 git clone https://github.com/wielorzeczownik/stream-stick-widget.git
@@ -109,4 +84,4 @@ npm install
 npm run build
 ```
 
-Zbudowane pliki widgetu trafiają do `widget/compiled/`. Paczka gotowa dla StreamElements jest w `widget/dist/`. Eksport dla [widget.io](https://github.com/sigma-cw/widget-io) jest w `widget/export/`.
+`npm run dev` otwiera lokalny podgląd z panelem do zmiany kąta, skórki i cenzury oraz wyciągania patyka ręcznie, z czatu albo punktami kanału.
