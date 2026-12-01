@@ -2,7 +2,7 @@
   "type": "single",
   "name": "stick-out",
   "description": "A StreamElements widget for Twitch, YouTube and Kick that pulls a 3D voxel stick up on screen, in wood, Minecraft or your own pixel art.",
-  "version": "0.2.42",
+  "version": "0.3.0",
   "config": "../tixyel.config.ts",
   "metadata": {
     "author": "wielorzeczownik",

@@ -5,6 +5,31 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0](https://github.com/wielorzeczownik/stream-stick-widget/compare/v0.2.42...v0.3.0) - 2026-12-01
+
+### Features
+
+- Upright stick, 1:1 skins, springy pop and a readme demo (#307) ([388498e](https://github.com/wielorzeczownik/stream-stick-widget/commit/388498ea102f4d26d20328ef4f31a2bae36db141))
+
+### Documentation
+
+- Link tech badges to their homepages ([e5e608a](https://github.com/wielorzeczownik/stream-stick-widget/commit/e5e608aeee1caf24be684be5a4e81b182daa5f30))
+- Move logo above title and tidy badges ([b2a29f1](https://github.com/wielorzeczownik/stream-stick-widget/commit/b2a29f10f43ccf0bb44639ab72629843e2aeeaa8))
+
+### CI/CD
+
+- Update taiki-e/install-action action to v2.90.8 (#301) ([e3f1219](https://github.com/wielorzeczownik/stream-stick-widget/commit/e3f1219f5b2d696dcb0c49c8f40d7f5a65e42a97))
+
+### Dependencies
+
+- Update dependency vitest to v5.1.2 (#300) ([71536d3](https://github.com/wielorzeczownik/stream-stick-widget/commit/71536d36e126e10e51e54ead47ccdfd850d37362))
+- Update dependency eslint-plugin-sonarjs to v4.2.3 (#299) ([c2ace34](https://github.com/wielorzeczownik/stream-stick-widget/commit/c2ace34656a1367146eefa1a0fb9c8f2248e698c))
+- Update dependency @types/node to v26.6.11 (#298) ([c6d909f](https://github.com/wielorzeczownik/stream-stick-widget/commit/c6d909fce4fda855d23e6482de9c29756bab714a))
+- Update dependency eslint-plugin-unicorn to v80 (#294) ([9de2be6](https://github.com/wielorzeczownik/stream-stick-widget/commit/9de2be62699afedadb8fd138519d2937ad6761cd))
+- Lock file maintenance (#296) ([139b5f9](https://github.com/wielorzeczownik/stream-stick-widget/commit/139b5f98aa3ac6b88adad04285a0a38e6a6603b4))
+- Update dependency typescript-eslint to v8.73.0 (#293) ([4822316](https://github.com/wielorzeczownik/stream-stick-widget/commit/4822316653420cd855a7c4c2c68df98e99271c92))
+- Update dependency eslint to v10.15.0 (#292) ([d968fe3](https://github.com/wielorzeczownik/stream-stick-widget/commit/d968fe3a7bc5025f138ebe1ba6c5333c09fcafaf))
+
 ## [0.2.42](https://github.com/wielorzeczownik/stream-stick-widget/compare/v0.2.41...v0.2.42) - 2026-11-23
 
 ### Documentation
