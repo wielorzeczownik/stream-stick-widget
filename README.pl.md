@@ -23,7 +23,7 @@ Działa ze StreamElements na Twitchu, YouTube i Kicku.
 
 ## Instalacja
 
-Pobierz zip pod swoje narzędzie z [Releases](https://github.com/wielorzeczownik/stream-stick-widget/releases/latest):
+Pobierz zip pod swoje narzędzie z [Releases](https://github.com/wielorzeczownik/stream-stick-widget/releases/latest) albo z [itch.io](https://wielorzeczownik.itch.io/stream-stick-widget):
 
 | Plik                                                                                                                     | Do czego                                           |
 | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
