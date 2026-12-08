@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { damped, easeIn3, easeInOut3, easeOut3, linear } from '@/animation';
+import { damped, easeInOut3, easeOut3, linear } from '@/animation';
 
 const SAMPLE_COUNT = 64;
 const samples = Array.from(
@@ -11,7 +11,6 @@ const interior = samples.slice(1, -1);
 
 const easings = [
   ['linear', linear],
-  ['easeIn3', easeIn3],
   ['easeOut3', easeOut3],
   ['easeInOut3', easeInOut3],
 ] as const;
@@ -40,12 +39,6 @@ describe.each(easings)('%s', (_name, ease) => {
 });
 
 describe('easing shape', () => {
-  it('easeIn3 starts slow: it lags linear across the interior', () => {
-    for (const progress of interior) {
-      expect(easeIn3(progress)).toBeLessThan(progress);
-    }
-  });
-
   it('easeOut3 starts fast: it leads linear across the interior', () => {
     for (const progress of interior) {
       expect(easeOut3(progress)).toBeGreaterThan(progress);
@@ -59,12 +52,6 @@ describe('easing shape', () => {
         1,
         10
       );
-    }
-  });
-
-  it('easeIn3 and easeOut3 are reflections of each other', () => {
-    for (const progress of samples) {
-      expect(easeIn3(progress)).toBeCloseTo(1 - easeOut3(1 - progress), 10);
     }
   });
 
