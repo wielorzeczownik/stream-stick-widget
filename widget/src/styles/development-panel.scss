@@ -1,12 +1,20 @@
-@use 'development-panel-variables' as *;
+$background: #1a1a1a;
+$surface: #242424;
+$border: #2e2e2e;
+$accent: #42b883;
+$accent-dim: rgb(66 184 131 / 12%);
+$text: #d4d4d4;
+$text-muted: #6b6b6b;
+$font:
+  system-ui,
+  -apple-system,
+  sans-serif;
 
-#development-panel,
 .development-panel {
   position: fixed;
   top: 12px;
   right: 12px;
   z-index: 9999;
-  box-sizing: border-box;
   width: 240px;
   overflow: hidden;
   font-family: $font;
@@ -48,8 +56,25 @@
     }
   }
 
-  input[type='text'] {
-    box-sizing: border-box;
+  label:has(input) {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 4px;
+    color: $text-muted;
+  }
+
+  &__hint {
+    margin-left: 4px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  input[type='text'],
+  input[type='number'],
+  select {
     width: 100%;
     padding: 4px 8px;
     font-family: $font;
@@ -63,6 +88,11 @@
     &:focus {
       border-color: $accent;
     }
+  }
+
+  input[type='range'] {
+    width: 100%;
+    accent-color: $accent;
   }
 
   button {

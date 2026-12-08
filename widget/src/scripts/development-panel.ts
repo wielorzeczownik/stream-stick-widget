@@ -44,75 +44,48 @@ function emulateChannelPoints(rewardName: string): void {
   >[1]);
 }
 
+function bindInput(
+  id: string,
+  initial: string,
+  onChange: (value: string) => void
+): void {
+  const input = document.getElementById(id) as
+    HTMLInputElement | HTMLSelectElement | null;
+  if (!input) return;
+  input.value = initial;
+  input.addEventListener('input', () => onChange(input.value));
+}
+
 export function initDevelopmentPanel(config: Config): void {
-  const angleInput = document.getElementById(
-    'development-angle'
-  ) as HTMLInputElement | null;
   const angleValue = document.getElementById('development-angle-value');
-  if (angleInput) {
-    angleInput.value = String(config.stickAngle);
-    if (angleValue) angleValue.textContent = `${config.stickAngle}°`;
-    angleInput.addEventListener('input', () => {
-      const deg = Number(angleInput.value);
-      if (angleValue) angleValue.textContent = `${deg}°`;
-      setAngle(deg);
-    });
+  const showAngle = (value: string) => {
+    if (angleValue) angleValue.textContent = `${value}°`;
+  };
+  showAngle(String(config.stickAngle));
+  bindInput('development-angle', String(config.stickAngle), (value) => {
+    showAngle(value);
+    setAngle(Number(value));
+  });
+  bindInput('development-skin', config.stickSkin, (value) =>
+    setSkin(value as Skin)
+  );
+  bindInput('development-custom-skin-url', config.customSkinUrl, (value) => {
+    setCustomSkinUrl(value);
+    if (config.stickSkin === 'custom') setSkin('custom');
+  });
+  bindInput('development-hold-duration', String(config.holdDuration), (value) =>
+    setHoldDuration(Math.max(0, Number(value)))
+  );
+  bindInput('development-censor-style', config.censorStyle, (value) =>
+    setCensorStyle(value as CensorStyle)
+  );
+
+  const buttons: Record<string, () => void> = {
+    'development-trigger-direct': () => trigger(),
+    'development-trigger-command': () => emulateCommand(config.commandName),
+    'development-trigger-points': () => emulateChannelPoints(config.rewardName),
+  };
+  for (const [id, run] of Object.entries(buttons)) {
+    document.getElementById(id)?.addEventListener('click', run);
   }
-
-  const customSkinInput = document.getElementById(
-    'development-custom-skin-url'
-  ) as HTMLInputElement | null;
-
-  const skinSelect = document.getElementById(
-    'development-skin'
-  ) as HTMLSelectElement | null;
-  if (skinSelect) {
-    skinSelect.value = config.stickSkin;
-    skinSelect.addEventListener('change', () => {
-      if (customSkinInput && skinSelect.value === 'custom') {
-        setCustomSkinUrl(customSkinInput.value);
-      }
-      setSkin(skinSelect.value as Skin);
-    });
-  }
-
-  if (customSkinInput) {
-    customSkinInput.value = config.customSkinUrl;
-    customSkinInput.addEventListener('change', () => {
-      setCustomSkinUrl(customSkinInput.value);
-      if (skinSelect?.value === 'custom') setSkin('custom');
-    });
-  }
-
-  const holdInput = document.getElementById(
-    'development-hold-duration'
-  ) as HTMLInputElement | null;
-  if (holdInput) {
-    holdInput.value = String(config.holdDuration);
-    holdInput.addEventListener('input', () => {
-      setHoldDuration(Math.max(0, Number(holdInput.value)));
-    });
-  }
-
-  const censorSelect = document.getElementById(
-    'development-censor-style'
-  ) as HTMLSelectElement | null;
-  if (censorSelect) {
-    censorSelect.value = config.censorStyle;
-    censorSelect.addEventListener('change', () => {
-      setCensorStyle(censorSelect.value as CensorStyle);
-    });
-  }
-
-  document
-    .querySelector('#development-anim-direct')
-    ?.addEventListener('click', () => trigger());
-
-  document
-    .querySelector('#development-anim-command')
-    ?.addEventListener('click', () => emulateCommand(config.commandName));
-
-  document
-    .querySelector('#development-anim-points')
-    ?.addEventListener('click', () => emulateChannelPoints(config.rewardName));
 }
