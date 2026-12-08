@@ -51,7 +51,7 @@ export class Stick {
   private readonly pixelScene: THREE.Scene;
   private readonly pixelCamera: THREE.OrthographicCamera;
 
-  private rafId: number | undefined = undefined;
+  private rafId?: number;
   private contentHeight: number;
 
   private readonly queue: InstanceType<
@@ -175,7 +175,7 @@ export class Stick {
     this.pivot.rotation.x = skin.depthTilt;
 
     this.queue = new Tixyel.modules.useQueue<QueueItem>({
-      processor: async () => await this.play(),
+      processor: () => this.play(),
     });
   }
 
@@ -236,6 +236,12 @@ export class Stick {
     }
   }
 
+  private resetPose(): void {
+    this.stickGroup.position.y = -this.contentHeight;
+    this.stickGroup.rotation.z = this.spriteAngleZ;
+    this.pivot.rotation.z = this.baseAngleZ;
+  }
+
   private async play(): Promise<void> {
     const { pullDuration } = this.config;
     const skinHeight = this.contentHeight;
@@ -243,10 +249,7 @@ export class Stick {
       this.stickGroup.position.y = value;
     };
 
-    this.stickGroup.position.y = -skinHeight;
-    this.stickGroup.scale.set(1, 1, 1);
-    this.stickGroup.rotation.z = this.spriteAngleZ;
-    this.pivot.rotation.z = this.baseAngleZ;
+    this.resetPose();
     this.startRender();
 
     const base = this.baseAngleZ;
@@ -282,10 +285,7 @@ export class Stick {
     await tween(1, 0, FADE_OUT, easeIn3, (value) => this.setOpacity(value));
 
     await wait(CLEANUP_DELAY);
-    this.stickGroup.position.y = -skinHeight;
-    this.stickGroup.scale.set(1, 1, 1);
-    this.stickGroup.rotation.z = this.spriteAngleZ;
-    this.pivot.rotation.z = this.baseAngleZ;
+    this.resetPose();
     this.stopRender();
   }
 

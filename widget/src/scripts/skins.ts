@@ -238,12 +238,10 @@ export function buildSkin(
   const spriteUrl = spriteUrls[skin];
 
   if (spriteUrl !== undefined) {
-    const group = buildVoxelSprite(
-      spriteUrl,
-      stickLength,
-      (skinHeight: number, angle: number) => onLoaded(skinHeight, angle)
-    );
-    return { objects: [group], depthTilt: DEPTH_TILT };
+    return {
+      objects: [buildVoxelSprite(spriteUrl, stickLength, onLoaded)],
+      depthTilt: DEPTH_TILT,
+    };
   }
 
   // wood (default)
