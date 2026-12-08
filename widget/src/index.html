@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -18,12 +18,15 @@
     </div>
 
     <div id="development-panel" class="development-panel">
-      <div class="development-panel__header">Dev Panel Stick</div>
+      <div class="development-panel__header">Dev Panel - Stick</div>
 
       <div class="development-panel__section">
-        <div class="development-panel__section-title">
-          Stick angle (degrees)
-        </div>
+        <label class="development-panel__section-title" for="development-angle">
+          Stick angle
+          <span id="development-angle-value" class="development-panel__hint">
+            0°
+          </span>
+        </label>
         <input
           id="development-angle"
           type="range"
@@ -31,27 +34,35 @@
           min="-90"
           value="0"
         />
-        <span id="development-angle-value">0°</span>
       </div>
 
       <div class="development-panel__section">
-        <div class="development-panel__section-title">Skin</div>
+        <label class="development-panel__section-title" for="development-skin">
+          Skin
+        </label>
         <select id="development-skin">
           <option value="wood">Wood</option>
           <option value="minecraft">Minecraft Stick</option>
           <option value="minecraft_pickaxe">Minecraft Pickaxe</option>
-          <option value="custom">Custom (URL below)</option>
+          <option value="custom">Custom</option>
         </select>
-        <input
-          id="development-custom-skin-url"
-          type="text"
-          placeholder="URL własnej tekstury"
-          spellcheck="false"
-        />
+        <label>
+          URL
+          <input
+            id="development-custom-skin-url"
+            type="text"
+            spellcheck="false"
+          />
+        </label>
       </div>
 
       <div class="development-panel__section">
-        <div class="development-panel__section-title">Hold duration (s)</div>
+        <label
+          class="development-panel__section-title"
+          for="development-hold-duration"
+        >
+          Hold duration <span class="development-panel__hint">seconds</span>
+        </label>
         <input
           id="development-hold-duration"
           type="number"
@@ -63,7 +74,12 @@
       </div>
 
       <div class="development-panel__section">
-        <div class="development-panel__section-title">Censorship</div>
+        <label
+          class="development-panel__section-title"
+          for="development-censor-style"
+        >
+          Censorship
+        </label>
         <select id="development-censor-style">
           <option value="none">None</option>
           <option value="pixel">Pixelate</option>
@@ -71,10 +87,10 @@
       </div>
 
       <div class="development-panel__section">
-        <div class="development-panel__section-title">Animation</div>
-        <button id="development-anim-direct">Direct (UI only)</button>
-        <button id="development-anim-command">via chat command</button>
-        <button id="development-anim-points">via Channel Points</button>
+        <div class="development-panel__section-title">Trigger</div>
+        <button id="development-trigger-direct">direct (UI only)</button>
+        <button id="development-trigger-command">via chat command</button>
+        <button id="development-trigger-points">via Channel Points</button>
       </div>
     </div>
   </body>

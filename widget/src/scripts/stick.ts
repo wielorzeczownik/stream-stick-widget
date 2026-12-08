@@ -1,15 +1,7 @@
 import Tixyel from '@tixyel/streamelements';
 import * as THREE from 'three';
 
-import {
-  damped,
-  easeIn3,
-  easeInOut3,
-  easeOut3,
-  linear,
-  tween,
-  wait,
-} from '@/animation';
+import { damped, easeInOut3, easeOut3, linear, tween, wait } from '@/animation';
 import { buildSkin, disposeSkinObjects } from '@/skins';
 import { randomSoundUrl } from '@/sounds';
 import type { CensorStyle, Config, Skin } from '@/types';
@@ -28,8 +20,7 @@ const PULL_TREMBLE_DEG = 1.8; // grows towards the pop
 const PULL_TREMBLE_HZ = 9;
 const POP_DURATION = 0.7;
 const POP_OVERSHOOT = 46; // px above rest
-const FADE_OUT = 0.4;
-const CLEANUP_DELAY = 0.15;
+const FADE_OUT = 0.25;
 
 const degToRad = (deg: number) => (deg * Math.PI) / 180;
 // positive = right, three.js +Z is counter-clockwise
@@ -51,7 +42,6 @@ export class Stick {
   private readonly pixelScene: THREE.Scene;
   private readonly pixelCamera: THREE.OrthographicCamera;
 
-  private rafId: number | undefined = undefined;
   private contentHeight: number;
 
   private readonly queue: InstanceType<
@@ -175,7 +165,7 @@ export class Stick {
     this.pivot.rotation.x = skin.depthTilt;
 
     this.queue = new Tixyel.modules.useQueue<QueueItem>({
-      processor: async () => await this.play(),
+      processor: () => this.play(),
     });
   }
 
@@ -202,22 +192,6 @@ export class Stick {
     }
   }
 
-  private startRender(): void {
-    const tick = () => {
-      this.doRender();
-      this.rafId = requestAnimationFrame(tick);
-    };
-    this.rafId = requestAnimationFrame(tick);
-  }
-
-  private stopRender(): void {
-    if (this.rafId !== undefined) {
-      cancelAnimationFrame(this.rafId);
-      this.rafId = undefined;
-    }
-    this.doRender();
-  }
-
   private async playSound(): Promise<void> {
     const { soundUrl, soundVolume } = this.config;
     const url = soundUrl || randomSoundUrl();
@@ -236,57 +210,53 @@ export class Stick {
     }
   }
 
-  private async play(): Promise<void> {
-    const { pullDuration } = this.config;
-    const skinHeight = this.contentHeight;
-    const setY = (value: number) => {
-      this.stickGroup.position.y = value;
-    };
-
-    this.stickGroup.position.y = -skinHeight;
-    this.stickGroup.scale.set(1, 1, 1);
+  private resetPose(): void {
+    this.stickGroup.position.y = -this.contentHeight;
     this.stickGroup.rotation.z = this.spriteAngleZ;
     this.pivot.rotation.z = this.baseAngleZ;
-    this.startRender();
+  }
 
+  private async play(): Promise<void> {
+    const skinHeight = this.contentHeight;
     const base = this.baseAngleZ;
-    const setLean = (deg: number) => {
-      this.pivot.rotation.z = base + degToRad(deg);
+    // render only when the pose changes, nothing moves during the hold
+    const setPose = (posY: number, leanDeg = 0) => {
+      this.stickGroup.position.y = posY;
+      this.pivot.rotation.z = base + degToRad(leanDeg);
+      this.doRender();
     };
 
-    await tween(0, 1, FADE_IN, easeOut3, (value) => this.setOpacity(value));
+    this.resetPose();
+    // the stick starts fully below the edge, so the fade runs alongside the pull
+    void tween(0, 1, FADE_IN, easeOut3, (value) => this.setOpacity(value));
 
-    // Pull
-    const pullTime = pullDuration * PULL_RATIO;
-    await tween(0, 1, pullTime, linear, (progress) => {
-      setY(-skinHeight + (PULL_STOP + skinHeight) * easeInOut3(progress));
-      setLean(
+    // Pull, whole tremble cycles so the lean is back at 0 for the pop
+    const pullTime = this.config.pullDuration * PULL_RATIO;
+    const trembleCycles = Math.round(PULL_TREMBLE_HZ * pullTime);
+    await tween(0, 1, pullTime, linear, (progress) =>
+      setPose(
+        -skinHeight + (PULL_STOP + skinHeight) * easeInOut3(progress),
         PULL_TREMBLE_DEG *
           progress ** 2 *
-          Math.sin(2 * Math.PI * PULL_TREMBLE_HZ * pullTime * progress)
-      );
-    });
+          Math.sin(2 * Math.PI * trembleCycles * progress)
+      )
+    );
 
     // Pop
     void this.playSound();
-    await tween(0, 1, POP_DURATION, linear, (progress) => {
-      setY(
+    await tween(0, 1, POP_DURATION, linear, (progress) =>
+      setPose(
         PULL_STOP * (1 - easeOut3(progress)) +
           POP_OVERSHOOT * damped(progress, 2, 3)
-      );
-      setLean(0);
-    });
+      )
+    );
 
     await wait(this.config.holdDuration);
 
-    await tween(1, 0, FADE_OUT, easeIn3, (value) => this.setOpacity(value));
+    await tween(1, 0, FADE_OUT, easeOut3, (value) => this.setOpacity(value));
 
-    await wait(CLEANUP_DELAY);
-    this.stickGroup.position.y = -skinHeight;
-    this.stickGroup.scale.set(1, 1, 1);
-    this.stickGroup.rotation.z = this.spriteAngleZ;
-    this.pivot.rotation.z = this.baseAngleZ;
-    this.stopRender();
+    this.resetPose();
+    this.doRender();
   }
 
   setSkin(skin: Skin): void {
