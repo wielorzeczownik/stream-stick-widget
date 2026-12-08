@@ -1,6 +1,6 @@
 {
   "name": "stream-stick-widget",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A StreamElements widget for Twitch, YouTube and Kick that pulls a 3D voxel stick up on screen, in wood, Minecraft or your own pixel art.",
   "license": "MIT",
   "author": "wielorzeczownik",

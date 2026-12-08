@@ -5,6 +5,37 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1](https://github.com/wielorzeczownik/stream-stick-widget/compare/v0.3.0...v0.3.1) - 2026-12-08
+
+### Refactoring
+
+- Align dev panel with puppy and tighten stick animation (#317) ([118affe](https://github.com/wielorzeczownik/stream-stick-widget/commit/118affee651ae81c1cf46e1145b65f8e3c88de80))
+
+### Documentation
+
+- Link itch.io page ([37fbce9](https://github.com/wielorzeczownik/stream-stick-widget/commit/37fbce9537d351e1d827e36d2ff591fb39f9175d))
+
+### CI/CD
+
+- Update anchore/sbom-action action to v0.24.4 (#312) ([7a0ca39](https://github.com/wielorzeczownik/stream-stick-widget/commit/7a0ca39e3621612341b44b00b0d43fdd560b048a))
+- Update taiki-e/install-action action to v2.90.11 (#313) ([e2f5aa6](https://github.com/wielorzeczownik/stream-stick-widget/commit/e2f5aa6111254871b89496557eec1282c6315a76))
+- Run label and assign on pull_request now that pull_request_target is blocked (#316) ([a8360d5](https://github.com/wielorzeczownik/stream-stick-widget/commit/a8360d58011b3a9dc147348a3b8b2bd5b7ae1885))
+- Push stable releases to itch.io ([40a0ed4](https://github.com/wielorzeczownik/stream-stick-widget/commit/40a0ed4b46ef598ece1252c78367effe21e68df0))
+- Update davidanson/markdownlint-cli2-action action to v25.1.0 (#305) ([1d264b2](https://github.com/wielorzeczownik/stream-stick-widget/commit/1d264b27191ef6752fe04801e45a7becc3458ea3))
+
+### Dependencies
+
+- Lock file maintenance (#315) ([5b9402e](https://github.com/wielorzeczownik/stream-stick-widget/commit/5b9402e07db9778d45c366a64b62dd84371d4b16))
+- Update dependency eslint to v10.16.0 (#314) ([a7ae6f4](https://github.com/wielorzeczownik/stream-stick-widget/commit/a7ae6f4219e6e8a855c47c9a7cbb919936aa8a91))
+- Update dependency vite to v8.4.1 (#311) ([a6e6731](https://github.com/wielorzeczownik/stream-stick-widget/commit/a6e6731d8a08c3ed4034972708bac2702d09e01e))
+- Update stylelint (#306) ([faa3721](https://github.com/wielorzeczownik/stream-stick-widget/commit/faa37211ac43c2f3237fa8de47e6ee67c4ac7507))
+- Update dependency stylelint-config-recess-order to v7.10.2 (#310) ([5d5e692](https://github.com/wielorzeczownik/stream-stick-widget/commit/5d5e692edc10a031aad908c847665172b6d1b6f3))
+- Update dependency prettier to v3.10.2 (#309) ([a239c12](https://github.com/wielorzeczownik/stream-stick-widget/commit/a239c12fa660f47d9f507d5d69969d4e7a2cfe64))
+- Update dependency eslint-config-prettier to v10.1.9 (#308) ([890c39e](https://github.com/wielorzeczownik/stream-stick-widget/commit/890c39e4d531075ee58cd48dd20796e9ac65116c))
+- Update html-eslint monorepo to v0.69.0 (#304) ([e2982c4](https://github.com/wielorzeczownik/stream-stick-widget/commit/e2982c476db310a7f9d069762bf273f7656003f6))
+- Update dependency vite to v8.4.0 (#303) ([e04cba7](https://github.com/wielorzeczownik/stream-stick-widget/commit/e04cba72ed9aa4da95e1d9cad0c9a5cfb66ca29e))
+- Update dependency typescript-eslint to v8.74.0 (#302) ([432aa3c](https://github.com/wielorzeczownik/stream-stick-widget/commit/432aa3cace1c06509e333cf5d10f3c7b09f05fcf))
+
 ## [0.3.0](https://github.com/wielorzeczownik/stream-stick-widget/compare/v0.2.42...v0.3.0) - 2026-12-01
 
 ### Features
