@@ -57,7 +57,7 @@
   "dependencies": {
     "@tixyel/streamelements": "7.15.0",
     "@types/three": "0.187.0",
-    "motion": "14.14.0",
+    "motion": "15.0.2",
     "three": "0.187.0"
   }
 }
