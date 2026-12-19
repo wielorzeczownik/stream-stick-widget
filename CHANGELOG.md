@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.4](https://github.com/wielorzeczownik/stream-stick-widget/compare/v0.3.3...v0.3.4) (2026-12-19)
+
+
+### Fixed
+
+* **deps:** lock file maintenance ([#344](https://github.com/wielorzeczownik/stream-stick-widget/issues/344)) ([12f8591](https://github.com/wielorzeczownik/stream-stick-widget/commit/12f859123103ed53d4992ee390f5b67e6d65832b))
+* **deps:** update dependency @tixyel/streamelements to v7.15.1 ([#339](https://github.com/wielorzeczownik/stream-stick-widget/issues/339)) ([a41be8b](https://github.com/wielorzeczownik/stream-stick-widget/commit/a41be8b218c847633a4d2dc5733e60e1dfcf2f31))
+
 ## [0.3.3](https://github.com/wielorzeczownik/stream-stick-widget/compare/v0.3.2...v0.3.3) (2026-12-16)
 
 
