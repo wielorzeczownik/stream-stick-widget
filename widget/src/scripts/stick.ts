@@ -27,7 +27,7 @@ const degToRad = (deg: number) => (deg * Math.PI) / 180;
 const leanToRad = (deg: number) => -degToRad(deg);
 
 export class Stick {
-  private readonly canvas: HTMLCanvasElement | null;
+  private readonly canvas = document.querySelector<HTMLCanvasElement>('#scene');
   private readonly renderer: THREE.WebGLRenderer;
   private readonly scene3d: THREE.Scene;
   private readonly camera: THREE.OrthographicCamera;
@@ -49,8 +49,6 @@ export class Stick {
   >;
 
   constructor(private readonly config: Config) {
-    this.canvas = document.getElementById('scene') as HTMLCanvasElement | null;
-
     const width = window.innerWidth;
     const height = window.innerHeight;
 
@@ -184,7 +182,6 @@ export class Stick {
       this.renderer.render(this.scene3d, this.camera);
       this.renderer.setRenderTarget(this.pixelTarget);
       this.renderer.render(this.downsampleScene, this.pixelCamera);
-      // eslint-disable-next-line unicorn/no-null
       this.renderer.setRenderTarget(null);
       this.renderer.render(this.pixelScene, this.pixelCamera);
     } else {
