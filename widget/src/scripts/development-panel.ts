@@ -49,8 +49,9 @@ function bindInput(
   initial: string,
   onChange: (value: string) => void
 ): void {
-  const input = document.getElementById(id) as
-    HTMLInputElement | HTMLSelectElement | null;
+  const input = document.querySelector<HTMLInputElement | HTMLSelectElement>(
+    `#${id}`
+  );
   if (!input) return;
   input.value = initial;
   input.addEventListener('input', () => onChange(input.value));
