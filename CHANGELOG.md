@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.5](https://github.com/wielorzeczownik/stream-stick-widget/compare/v0.3.4...v0.3.5) (2026-12-26)
+
+
+### Fixed
+
+* **deps:** lock file maintenance ([#352](https://github.com/wielorzeczownik/stream-stick-widget/issues/352)) ([1a77813](https://github.com/wielorzeczownik/stream-stick-widget/commit/1a7781358328201077f866ad0365e1e64f6f6033))
+* **deps:** update dependency motion to v15.0.3 ([#349](https://github.com/wielorzeczownik/stream-stick-widget/issues/349)) ([8564533](https://github.com/wielorzeczownik/stream-stick-widget/commit/85645330a7bdc6b2fdad00d96baf2269d7e75361))
+
 ## [0.3.4](https://github.com/wielorzeczownik/stream-stick-widget/compare/v0.3.3...v0.3.4) (2026-12-20)
 
 
