@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.6](https://github.com/wielorzeczownik/stream-stick-widget/compare/v0.3.5...v0.3.6) (2026-12-29)
+
+
+### Fixed
+
+* **deps:** lock file maintenance ([#364](https://github.com/wielorzeczownik/stream-stick-widget/issues/364)) ([b2bd612](https://github.com/wielorzeczownik/stream-stick-widget/commit/b2bd61211a5037bf3dda193466b88891e458e888))
+* **deps:** update three to v0.188.0 ([#361](https://github.com/wielorzeczownik/stream-stick-widget/issues/361)) ([ee2cbba](https://github.com/wielorzeczownik/stream-stick-widget/commit/ee2cbba5cc2c5d681c91e25f3102271fd082b469))
+
 ## [0.3.5](https://github.com/wielorzeczownik/stream-stick-widget/compare/v0.3.4...v0.3.5) (2026-12-26)
 
 
